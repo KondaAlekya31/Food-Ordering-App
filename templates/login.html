@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body>
+    {% with messages = get_flashed_messages() %}
+    {% for message in messages %}
+        <p style="color: green;">{{ message }}</p>
+    {% endfor %}
+{% endwith %}
+    <center>
+        <h1>
+            Login Page
+        </h1>
+        {% if message %}
+        <p>{{message}}</p>
+        {% endif %}
+    </center>
+    <center>
+        <form id="loginform" method="POST" class="auth-form">
+            <input type="email" id="email" name="email" placeholder="Enter your Email">
+            <br>
+            <div class="password-box">
+                <input type="password" id="password" name="password" placeholder="Enter your password">
+                <button type="button" onclick="togglePassword('password')">👁</button>
+            </div>
+            <button type="submit">Login</button>
+        </form>
+    </center>
+</body>
+</html>

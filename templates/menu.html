@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>menu</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
+    <script src="{{url_for('static',filename='js/script.js')}}" defer></script>
+</head>
+
+<body>
+
+    <nav class="menu-navbar">
+        <h2>Foodies</h2>
+
+        <div class="menu-nav-links">
+            <a href="{{url_for('home')}}">Home</a>
+            <a href="{{url_for('my_orders')}}">My Orders</a>
+            <a href="{{url_for('logout')}}">Logout</a>
+        </div>
+    </nav>
+
+    <h1>Food Menu</h1>
+
+    <div class="menu-layout">
+    <div class="menu-content">
+    <input type="text" id="searchFood" placeholder="search for fooditems">
+    <select id="availabilityFilter">
+        <option value="all">All Food Items</option>
+        <option value="available">Available Only</option>
+    </select>
+    <p id="noFoodMessage" style="display: none;">
+        No food found!
+    </p>
+        <div id="foodContainer">
+            {% for food in foods %}
+            <div class="food-item" data-available="{{'true' if food.available else 'false'}}">
+            <img src="{{url_for('static',filename='images/' + food.food_name|lower|replace(' ', '') + '.jpg')}}" alt="{{food.food_name}}">
+            <h2>
+               <p class="food-name">{{food.food_name}}</p>
+               <p class="food-price">₹{{food.price}}</p>
+            </h2>
+            {% if food.available %}
+            <p class="available">Available</p>
+            <button class="add-cart-btn" onclick="addToCart('{{food.food_name}}')">
+                Add to Cart
+            </button>
+            {% else %}
+            <p class="not-available">Not Available</p>
+            {% endif %}           
+             </div>
+            {% endfor %}
+        </div>
+            </div>
+            <div class="cart-section">
+    <h2>Your Shopping Cart</h2>
+    <p id="cartCount">Cart Items: 0</p>
+    <ul id="cartList"></ul>
+    <p id="totalPrice">Total Price:₹0</p>
+    <button id="checkoutBtn">Proceed to Checkout</button>
+</div>
+        </div>
+</body>
+
+</html>

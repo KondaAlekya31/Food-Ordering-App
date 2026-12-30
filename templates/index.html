@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Ordering App</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body>
+    <div class="home-container">
+        <nav class="navbar">
+            <h2>Foodies</h2>
+            <a href="{{url_for('login')}}">Login</a>
+            <a href="{{url_for('register')}}">Register</a>
+        </nav>
+        <div class="hero-section">
+            <div class="hero-content">
+            <h1 id="heading">Welcome to {{app_name}}</h1>
+            <h2>Delicious Food, Delivered to your Doorstep!</h2>
+            <p>Explore our menu and enjoy your favourite meals.</p>
+            <a href="{{url_for('login')}}" class="order-btn">Order Now</a>
+        </div>
+        <div class="hero-image">
+            <img src="{{url_for('static',filename='images/foodbanner.jpg')}}" alt="Delicious Food">
+        </div>
+
+            </div>
+    </div>
+</body>
+</html>

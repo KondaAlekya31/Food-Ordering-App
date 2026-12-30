@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>order details</title>
+</head>
+<body>
+    <h1>Order Details -{{order_id}}</h1>
+    <table border="1">
+        <tr>
+            <th>Food Name</th>
+            <th>Quantity</th>
+            <th>Price</th>
+        </tr>
+        {% for item in items %}
+        <tr>
+            <td>{{item['food_name']}}</td>
+            <td>{{item['quantity']}}</td>
+            <td>₹{{item['price']}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="/my_orders">Back to my Orders</a>
+</body>
+</html>

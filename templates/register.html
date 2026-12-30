@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>register</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body>
+    <center>
+        <h1>Customer Registration</h1>
+    </center>
+    {% if message %}
+    <p>{{ message }}</p>
+    {% endif %}
+    <center>
+        <form id="registerform" method="POST" class="auth-form">
+            <input type="text" id="firstname" name="firstname" placeholder="Enter your firstname">
+            <br>
+            <input type="text" id="lastname" name="lastname" placeholder="Enter your lastname">
+            <br>
+            <input type="email" id="email"name="email" placeholder="Enter your Email">
+            <br>
+            <div class="password-box">
+                <input type="password" id="password" name="password" placeholder="Enter your password">
+                <button type="button" onclick="togglePassword('password')">👁</button>
+            </div>
+            
+            <input type="number" id="mobileno"name="mobileno" placeholder="Enter your mobile number">
+            <br>
+            <input type="text" id="location"name="location" placeholder="Enter your location">
+            <br>
+            <input type="number" id="zipcode"name="zipcode" placeholder="Enter your zipcode">
+            <br><br>
+            <button type="submit">Register</button>
+        </form>
+    </center>
+</body>
+</html>
